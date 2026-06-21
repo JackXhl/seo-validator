@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>竞品SEO分析优化小工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 竞品SEO分析优化小工具</h1>
+            <p class="subtitle">输入小程序名称/描述，获取SEO优化建议</p>
+        </header>
+
+        <main>
+            <form method="POST" action="/analyze" class="analyze-form">
+                <div class="form-group">
+                    <label for="app_name">小程序名称 *</label>
+                    <input 
+                        type="text" 
+                        id="app_name" 
+                        name="app_name" 
+                        placeholder="例如：XX团购优惠平台"
+                        required
+                        maxlength="30"
+                    >
+                    <small>建议4-8字，包含热搜词</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="app_desc">小程序描述（可选）</label>
+                    <textarea 
+                        id="app_desc" 
+                        name="app_desc" 
+                        placeholder="例如：2026年最新社区团购平台，水果蔬菜一站式配送"
+                        rows="3"
+                        maxlength="200"
+                    ></textarea>
+                    <small>包含关键词可提升评分</small>
+                </div>
+
+                <button type="submit" class="btn-primary">开始分析</button>
+            </form>
+
+            <div class="tips">
+                <h3>💡 优化小贴士</h3>
+                <ul>
+                    <li>名称包含<strong>热搜词</strong>（如"小程序"、"优惠"、"免费"）</li>
+                    <li>名称长度控制在<strong>4-8字</strong></li>
+                    <li>描述中加入<strong>时间词</strong>（如"2026最新"）</li>
+                    <li>描述突出<strong>用户利益</strong>（如"省心"、"快捷"）</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>本工具为MVP验证版本 | 数据来源：微信指数、百度指数</p>
+        </footer>
+    </div>
+</body>
+</html>

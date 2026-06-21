@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO分析结果 - {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .score-number {
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+        }
+        .score-level {
+            text-align: center;
+            font-size: 20px;
+            margin: 10px 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .suggestions {
+            margin-top: 30px;
+        }
+        .suggestion-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .hot-words {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff9e6;
+            border-radius: 8px;
+        }
+        .hot-word-tag {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .btn-back {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 SEO分析结果</h1>
+        </header>
+
+        <main>
+            <div class="result-card">
+                <h2>{{ app_name }}</h2>
+                {% if app_desc %}
+                    <p class="app-desc">{{ app_desc }}</p>
+                {% endif %}
+
+                <!-- 评分圆圈 -->
+                <div class="score-circle">
+                    <span class="score-number">{{ score }}</span>
+                </div>
+                <div class="score-level">
+                    {% if score >= 80 %}
+                        优秀 🎉
+                    {% elif score >= 60 %}
+                        良好 👍
+                    {% else %}
+                        需优化 ⚠️
+                    {% endif %}
+                </div>
+
+                <!-- 优化建议 -->
+                <div class="suggestions">
+                    <h3>💡 优化建议</h3>
+                    {% for suggestion in suggestions %}
+                        <div class="suggestion-item">
+                            {{ suggestion }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- 热搜词参考 -->
+                <div class="hot-words">
+                    <h3>🔥 当前热搜词（参考）</h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">
+                        建议在名称/描述中加入以下热词：
+                    </p>
+                    {% for word in hot_words %}
+                        <span class="hot-word-tag">{{ word.keyword }}</span>
+                    {% endfor %}
+                </div>
+
+                <a href="/" class="btn-back">← 重新分析</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>本工具为MVP验证版本 | 数据来源：微信指数、百度指数</p>
+        </footer>
+    </div>
+</body>
+</html>
